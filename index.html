@@ -23,6 +23,9 @@
     规律：往下一层目录写 "文件夹名/"，回到上一层写 "../"
 
   改完直接双击 index.html 就能在浏览器里预览。
+
+  网站：https://dengmodan.github.io/ ，托管在 GitHub Pages，仓库是 Dengmodan/Dengmodan.github.io。
+  改完文件后推送（git push）到 GitHub，一两分钟后网站自动更新。中文版和英文版要一起改。
 -->
 <head>
   <meta charset="utf-8">
@@ -37,11 +40,13 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="你的名字 · 个人主页">
   <meta property="og:description" content="一句话介绍：你是谁、在做什么。">
-  <!-- 上线、网址确定之后，在下面补上这几行，并把地址换成真实的（en/index.html 里也要加一组）：
-         <link rel="canonical" href="真实地址/">
-         <link rel="alternate" hreflang="zh-Hans" href="真实地址/">
-         <link rel="alternate" hreflang="en" href="真实地址/en/">
-         <meta property="og:url" content="真实地址/"> -->
+  <!-- 告诉搜索引擎：本页的正式地址，以及它的其他语言版本。换了域名要把这里和 en/index.html 一起改 -->
+  <link rel="canonical" href="https://dengmodan.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://dengmodan.github.io/">
+  <link rel="alternate" hreflang="en" href="https://dengmodan.github.io/en/">
+  <!-- x-default：没指定语言的访客默认去哪个版本（这里去中文版） -->
+  <link rel="alternate" hreflang="x-default" href="https://dengmodan.github.io/">
+  <meta property="og:url" content="https://dengmodan.github.io/">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f5">

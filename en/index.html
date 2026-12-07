@@ -20,11 +20,13 @@
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Your Name · Personal website">
   <meta property="og:description" content="One line about who you are and what you do.">
-  <!-- 上线、网址确定之后，在下面补上这几行，并把地址换成真实的：
-         <link rel="canonical" href="真实地址/en/">
-         <link rel="alternate" hreflang="zh-Hans" href="真实地址/">
-         <link rel="alternate" hreflang="en" href="真实地址/en/">
-         <meta property="og:url" content="真实地址/en/"> -->
+  <!-- 告诉搜索引擎：本页的正式地址，以及它的其他语言版本。换了域名要把这里和根目录的 index.html 一起改 -->
+  <link rel="canonical" href="https://dengmodan.github.io/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://dengmodan.github.io/">
+  <link rel="alternate" hreflang="en" href="https://dengmodan.github.io/en/">
+  <!-- x-default：没指定语言的访客默认去中文版 -->
+  <link rel="alternate" hreflang="x-default" href="https://dengmodan.github.io/">
+  <meta property="og:url" content="https://dengmodan.github.io/en/">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f5">
