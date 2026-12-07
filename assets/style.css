@@ -1,0 +1,634 @@
+/* ============================================================================
+   个人主页样式表
+   ----------------------------------------------------------------------------
+   · 配色：Claude 的暖白 + 白 + 橙。只改下面“配色变量”两段（浅色一套、深色一套），
+     全站跟着变
+   · 找某一块的样式：搜索组件名，例如 .project（项目）、.event（经历）
+   · 页面不加载任何外部字体和第三方脚本，所以没有任何联网请求
+   ============================================================================ */
+
+/* ---------- 配色变量：浅色 ---------- */
+:root {
+  color-scheme: light;
+
+  --bg:            #faf9f5;   /* 页面底色：暖白 */
+  --surface:       #ffffff;   /* 卡片、顶栏、次级按钮：白 */
+  --bg-soft:       #f0eee6;   /* 标签、状态胶囊的底色：米色 */
+  --text:          #141413;   /* 正文 */
+  --text-muted:    #5d5c58;   /* 次要文字：说明、日期 */
+  --line:          #e8e5dc;   /* 分隔线 */
+  --card-line:     #e6e2d9;   /* 卡片、按钮的边框 */
+
+  --accent:        #d97757;   /* Claude 橙，只用作底色：主按钮、编号、圆点 */
+  --accent-hover:  #c9683f;   /* 主按钮悬停时的底色 */
+  --on-accent:     #141413;   /* 橙色底上面的文字 */
+  --accent-text:   #b3532a;   /* 橙色深一档，用作文字：链接、开场的“你好，我是” */
+  --accent-strong: #8f3f1e;   /* 再深一档：链接悬停、“进行中”的文字 */
+  --accent-soft:   #f7e4da;   /* 橙色的浅底 */
+  --accent-glow:   rgba(217, 119, 87, 0.14);
+
+  --header-bg:     rgba(255, 255, 255, 0.78);
+  --shadow:        0 1px 2px rgba(80, 50, 30, 0.04), 0 8px 24px -12px rgba(80, 50, 30, 0.12);
+  --shadow-hover:  0 2px 4px rgba(80, 50, 30, 0.05), 0 14px 32px -14px rgba(80, 50, 30, 0.18);
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}
+
+/* ---------- 配色变量：深色（手动切换时生效） ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg:            #262624;
+  --surface:       #30302e;
+  --bg-soft:       #3b3a37;
+  --text:          #f5f3ee;
+  --text-muted:    #a9a69d;
+  --line:          #3d3c39;
+  --card-line:     #45443f;
+
+  --accent:        #d97757;
+  --accent-hover:  #e08b6d;
+  --on-accent:     #141413;
+  --accent-text:   #e58f70;
+  --accent-strong: #f2a485;
+  --accent-soft:   #4b342b;
+  --accent-glow:   rgba(217, 119, 87, 0.10);
+
+  --header-bg:     rgba(38, 38, 36, 0.82);
+  --shadow:        0 1px 2px rgba(0, 0, 0, 0.30), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  --shadow-hover:  0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 配色变量：深色（浏览器禁用脚本时的后备，内容与上一段相同） ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --bg:            #262624;
+    --surface:       #30302e;
+    --bg-soft:       #3b3a37;
+    --text:          #f5f3ee;
+    --text-muted:    #a9a69d;
+    --line:          #3d3c39;
+    --card-line:     #45443f;
+
+    --accent:        #d97757;
+    --accent-hover:  #e08b6d;
+    --on-accent:     #141413;
+    --accent-text:   #e58f70;
+    --accent-strong: #f2a485;
+    --accent-soft:   #4b342b;
+    --accent-glow:   rgba(217, 119, 87, 0.10);
+
+    --header-bg:     rgba(38, 38, 36, 0.82);
+    --shadow:        0 1px 2px rgba(0, 0, 0, 0.30), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+    --shadow-hover:  0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ---------- 基础 ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* 内容区的窄栏，手机左右各留一点边 */
+.wrap {
+  width: min(100% - 2.5rem, 44rem);
+  margin-inline: auto;
+}
+
+/* 只用键盘时才出现的“跳到正文” */
+.skip {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus { top: 0; }
+
+/* 正文里的文字链接：悬停时从左到右划出下划线 */
+.link {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.2s ease, color 0.2s ease;
+}
+.link:hover {
+  color: var(--accent-strong);
+  background-size: 100% 1px;
+}
+
+/* ---------- 顶部导航 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+}
+
+/* 左上角的语言切换：地球图标 + 各语言。当前语言是带下划线的加粗文字，其他语言是链接 */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: 0.9rem;
+  padding-right: 0.9rem;
+  border-right: 1px solid var(--line);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.lang__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--text-muted);
+}
+.lang ul {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lang__item--current span {
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.lang a {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.lang a:hover { color: var(--accent-text); }
+
+.nav__home {
+  margin-right: auto;
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav__links a {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.nav__links a:hover { color: var(--text); }
+
+/* 没有脚本时切换按钮不起作用，所以只在有脚本时显示（js 类由 assets/main.js 加上） */
+.theme-toggle { display: none; }
+.js .theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--card-line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.js .theme-toggle:hover { box-shadow: inset 0 0 0 1px var(--text-muted); }
+
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+/* 浅色时显示月亮（点一下变深色），深色时显示太阳 */
+.theme-toggle__sun { display: none; }
+:root[data-theme="dark"] .theme-toggle__sun { display: block; }
+:root[data-theme="dark"] .theme-toggle__moon { display: none; }
+
+/* ---------- 开场 ---------- */
+/* 这一块是通栏的，文字放在里面的 .wrap 里，这样背景才不会被内容栏的边界切断 */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 5.5rem 0 4rem;
+}
+/* 右上角一团很淡的橙色，铺满整个开场的宽度和高度 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(42rem 20rem at 82% 0, var(--accent-glow), transparent);
+  pointer-events: none;
+}
+
+.hero__eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.hero__name {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero__tagline {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.hero__bio {
+  max-width: 38rem;
+  margin: 0 0 1.75rem;
+  color: var(--text-muted);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 开场的两个按钮：主按钮是橙底，次按钮是白底 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.btn--ghost {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--card-line);
+}
+.btn--ghost:hover {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--text-muted);
+}
+
+/* ---------- 各大区块的共同部分 ---------- */
+.section {
+  padding: 3.25rem 0 3.5rem;
+  border-top: 1px solid var(--line);
+  /* 点导航跳过来时，标题不被顶栏挡住 */
+  scroll-margin-top: 4rem;
+}
+
+.section__head { margin-bottom: 1.25rem; }
+
+.section__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* 标题前的编号：橙色小方块 */
+.section__num {
+  padding: 0 0.5rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+
+.section__lede {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ---------- 项目 ---------- */
+.projects {
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* 每个项目是一张白色卡片。宽屏：左边标题和状态，右边说明；手机上上下排列（见文件末尾） */
+.project {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 1rem 2.25rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease;
+}
+.project:hover { box-shadow: var(--shadow-hover); }
+
+.project__title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin: 0.6rem 0 0;
+}
+
+.project__updated {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.project__desc { margin: 0; }
+
+/* 技术标签 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 0.05rem 0.6rem;
+  border-radius: 0.35rem;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.9rem 0 0;
+}
+.project__links .link { font-size: 0.95rem; }
+
+/* 状态胶囊：前面带一个小圆点 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.05rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.pill::before {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill--active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* ---------- 经历 ---------- */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 宽屏：左边时间，右边内容；右边一列的左侧是时间轴的竖线 */
+.event {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0 2.5rem;
+}
+
+.event__when {
+  margin: 0.15rem 0 0;
+  padding-bottom: 2rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.event__what {
+  position: relative;
+  padding: 0 0 2rem 1.6rem;
+  border-left: 1px solid var(--line);
+}
+/* 时间轴上的圆点：橙色描边 */
+.event__what::before {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  left: -0.35rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+/* 最近的一段（最上面那个）是实心圆点 */
+.event:first-child .event__what::before { background: var(--accent); }
+.event:last-child .event__what,
+.event:last-child .event__when { padding-bottom: 0; }
+.event:last-child .event__what { border-left-color: transparent; }
+
+.event__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.event__org {
+  margin: 0.1rem 0 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.event__desc {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ---------- 联系 ---------- */
+.contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+.contact__label {
+  flex: 0 0 4.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 1.5rem 0 2rem;
+}
+.site-footer p { margin: 0; }
+
+/* ---------- 手机 ---------- */
+@media (max-width: 640px) {
+  /* 顶栏分两行：第一行是语言、名字、深色/浅色按钮，第二行是页面内的导航 */
+  .nav {
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+    min-height: 0;
+    padding: 0.5rem 0 0.65rem;
+  }
+  .lang { margin-right: 0.5rem; padding-right: 0.5rem; }
+  .nav__links {
+    flex-basis: 100%;
+    order: 1;
+    gap: 1rem;
+  }
+  .nav__links a { font-size: 0.9rem; }
+
+  .hero { padding: 3.5rem 0 3rem; }
+
+  .section { padding: 2.5rem 0 2.75rem; }
+
+  .projects { gap: 0.75rem; }
+
+  .project {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1.25rem 1.25rem 1.35rem;
+    border-radius: 14px;
+  }
+
+  .event { grid-template-columns: 1fr; }
+  .event__when {
+    margin: 0 0 0.15rem;
+    padding: 0 0 0 0.35rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .event__what { padding-left: 1.25rem; }
+}
+
+/* ---------- 系统设置了“减少动态效果”时 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  .btn:hover { transform: none; }
+}

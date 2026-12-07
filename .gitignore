@@ -1,0 +1,6 @@
+# 安全插件在这台电脑上生成的本地状态，不属于网站
+.mimosa/
+
+# Windows 和 macOS 自动生成的系统文件
+Thumbs.db
+.DS_Store
